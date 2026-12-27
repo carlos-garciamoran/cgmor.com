@@ -2,56 +2,68 @@ type Project = {
   name: string
   description: string
   url: string
-  tags: string[]
+  year: number
 }
 export const projects: Project[] = [
+  {
+    name: 'SignalFrame',
+    description: 'Know when to train',
+    url: '#',
+    year: 2026,
+  },
   {
     name: 'nativecn-ui',
     description: 'shadcn/ui for React Native',
     url: 'https://github.com/Mobilecn-UI/nativecn-ui',
-    tags: ['shadcn/ui', 'React Native', 'Typescript'],
+    year: 2024,
   },
   {
     name: 'swiftcn-ui',
     description: 'Beautiful mobile UI components',
     url: 'https://github.com/Mobilecn-UI/swiftcn-ui',
-    tags: ['Swift', 'SwiftUI'],
+    year: 2023,
   },
   {
     name: 'CoLive',
     description: 'Find sublets and roommates easily',
     url: '#',
-    tags: ['Next.js', 'Typescript', 'TailwindCSS'],
-  },
-  {
-    name: 'Hermes',
-    description: 'Binance USD-M Futures trading bot',
-    url: 'https://github.com/carlos-garciamoran/hermes',
-    tags: ['Go', 'WebSockets'],
+    year: 2023,
   },
   {
     name: 'TweetWidget',
     description: 'Glance at tweets from your home screen',
     url: 'https://github.com/carlos-garciamoran/tweetwidget',
-    tags: ['Swift', 'SwiftUI', 'Supabase'],
+    year: 2023,
   },
   {
     // The Concept Project, "https://www.theconceptproject.org"
     name: 'CNCPT',
     description: 'Connecting media with social good',
     url: 'https://apps.apple.com/us/app/cncpt/id1662094973',
-    tags: ['React Native', 'Typescript', 'Firebase'],
+    year: 2023,
+  },
+  {
+    name: 'Hermes',
+    description: 'Binance USD-M Futures trading bot',
+    url: 'https://github.com/carlos-garciamoran/hermes',
+    year: 2022,
   },
   {
     name: 'Delfos',
     description: 'Cryptocurrency trading bot',
     url: 'https://github.com/carlos-garciamoran/delfos',
-    tags: ['Python', 'Binance API'],
+    year: 2021,
+  },
+  {
+    name: 'PirataFly',
+    description: 'Sit together on your next flight',
+    url: '#',
+    year: 2020,
   },
   {
     name: 'Matrix',
-    description: 'Student information system built for UWC ISAK Japan',
+    description: 'Student information system for UWC ISAK Japan',
     url: 'https://github.com/carlos-garciamoran/matrix',
-    tags: ['PHP', 'Laravel', 'Bootstrap'],
+    year: 2018,
   },
 ]

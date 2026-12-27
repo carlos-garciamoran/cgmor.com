@@ -1,59 +1,34 @@
-import { ExternalLinkIcon } from '@radix-ui/react-icons'
-import clsx from 'clsx'
 import type { Metadata } from 'next'
-import Link from 'next/link'
 
 import { projects } from '@/app/_lib/data'
+import { ExternalLink } from '@/components/links'
 
 export const metadata: Metadata = {
   title: 'Projects',
   description: 'Stuff I have built',
 }
 
-// TODO: add dates to projects
 // TODO: enable links on description (MD?) -> link CNCPT to The Concept Project
 export default function Projects() {
   return (
-    <div className="flex size-full flex-col items-center justify-center py-3 sm:py-6">
-      <div className="mx-auto w-full px-6 xl:px-0">
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {projects.map((project) => (
-            <ProjectCard key={project.name} project={project} />
-          ))}
-        </div>
-      </div>
-    </div>
-  )
-}
-
-function ProjectCard({ project }: { project: (typeof projects)[number] }) {
-  const { name, tags, description, url } = project
-  const isExternal = url !== '#'
-
-  return (
-    <section className="border-border hover:bg-secondary border-[.5px] p-4">
-      <div className="flex items-start gap-2">
-        <Link
-          href={url}
-          className={clsx('flex cursor-default items-start gap-2', isExternal && 'hover:underline')}
-          target={isExternal ? '_blank' : undefined}
-          rel={isExternal ? 'noopener noreferrer' : undefined}
-        >
-          <h2 className="text-lg font-normal">{name}</h2>
-          {isExternal && <ExternalLinkIcon className="mt-px size-3.5 stroke-[1.5]" />}
-        </Link>
-      </div>
-      <div className="mt-1.5 flex flex-wrap gap-1">
-        {tags.map((tag) => (
-          <div
-            key={tag}
-            className="border-border flex items-center justify-center rounded-sm border px-1.5 py-px"
-          >
-            <span className="font-mono text-[10px]">{tag}</span>
-          </div>
+    <div className="my-auto px-6 py-4">
+      <ul className="mx-auto grid max-w-[520px] cursor-default grid-cols-[auto_1fr_auto] gap-x-6 gap-y-3 text-sm">
+        {projects.map(({ name, description, url, year }) => (
+          <li key={name} className="col-span-3 grid grid-cols-subgrid items-baseline">
+            <h2>
+              {url === '#' ? (
+                name
+              ) : (
+                <ExternalLink className="cursor-default hover:text-yellow-400" href={url}>
+                  {name}
+                </ExternalLink>
+              )}
+            </h2>
+            <p className="text-muted-foreground font-light">{description}</p>
+            <span className="text-muted-foreground font-light tabular-nums">{year}</span>
+          </li>
         ))}
-      </div>
-      <p className="mt-3 text-sm font-light">{description}</p>
-    </section>
+      </ul>
+    </div>
   )
 }

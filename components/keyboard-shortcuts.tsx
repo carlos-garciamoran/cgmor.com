@@ -3,7 +3,7 @@
 import { usePathname, useRouter } from 'next/navigation'
 import { useEffect } from 'react'
 
-const routes = ['/', '/about', '/projects', '/muses']
+const routes = ['/', '/about', '/muses', '/projects']
 
 export function KeyboardShortcuts() {
   const router = useRouter()
