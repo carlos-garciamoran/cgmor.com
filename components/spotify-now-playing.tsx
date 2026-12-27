@@ -63,19 +63,21 @@ export function SpotifyNowPlaying({ hasPlaceholder = false }: SpotifyNowPlayingP
       target="_blank"
       rel="noopener noreferrer"
       style={{ opacity }}
-      className="bg-card/50 hover:bg-card/70 light:hover:shadow-md flex items-center gap-3 backdrop-blur-sm transition-opacity duration-900 ease-out"
+      className="bg-card/50 hover:bg-card/70 light:hover:shadow-md flex max-w-[280px] items-center gap-3 backdrop-blur-sm transition-opacity duration-900 ease-out"
     >
       {nowPlaying.albumImageUrl && (
         // biome-ignore lint/performance/noImgElement: spotify album art
         <img
           src={nowPlaying.albumImageUrl}
           alt={`${nowPlaying.album} album art`}
-          className="size-12 rounded-xs object-cover shadow-sm"
+          className="size-12 shrink-0 rounded-xs object-cover shadow-sm"
         />
       )}
       <div className="flex min-w-0 flex-1 flex-col gap-0.5">
         <p className="text-foreground truncate text-sm font-light">{nowPlaying.title}</p>
-        <p className="text-muted-foreground truncate text-xs font-light">{nowPlaying.artist}</p>
+        <p className="text-muted-foreground truncate text-[11px]/4 font-light">
+          {nowPlaying.artist}
+        </p>
       </div>
     </a>
   )
