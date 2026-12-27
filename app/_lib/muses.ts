@@ -1,6 +1,6 @@
 import 'server-only'
 
-import { createClient } from '@vercel/edge-config'
+import { createClient } from '@vercel/global-config'
 
 export type BookItem = {
   title: string
@@ -23,16 +23,16 @@ const FILMS_ITEM_KEY = 'films'
 
 export async function getMusesData(): Promise<MusesData> {
   const [booksPayload, filmsPayload] = await Promise.all([
-    getEdgeConfigValue(BOOKS_ITEM_KEY),
-    getEdgeConfigValue(FILMS_ITEM_KEY),
+    getGlobalConfigValue(BOOKS_ITEM_KEY),
+    getGlobalConfigValue(FILMS_ITEM_KEY),
   ])
 
   if (typeof booksPayload === 'undefined') {
-    throw new Error(`Missing "${BOOKS_ITEM_KEY}" in Edge Config.`)
+    throw new Error(`Missing "${BOOKS_ITEM_KEY}" in Global Config.`)
   }
 
   if (typeof filmsPayload === 'undefined') {
-    throw new Error(`Missing "${FILMS_ITEM_KEY}" in Edge Config.`)
+    throw new Error(`Missing "${FILMS_ITEM_KEY}" in Global Config.`)
   }
 
   return {
@@ -41,8 +41,10 @@ export async function getMusesData(): Promise<MusesData> {
   }
 }
 
-async function getEdgeConfigValue(key: string) {
-  return createClient(process.env.EDGE_CONFIG, { cache: 'force-cache' }).get<unknown>(key)
+async function getGlobalConfigValue(key: string) {
+  const connectionString = process.env.GLOBAL_CONFIG ?? process.env.EDGE_CONFIG
+
+  return createClient(connectionString, { cache: 'force-cache' }).get<unknown>(key)
 }
 
 function parseBookCategories(value: unknown) {
@@ -59,13 +61,13 @@ function parseCategories<T>(
   parseItem: (value: unknown, fieldName: string, index: number) => T,
 ): Category<T>[] {
   if (!Array.isArray(value)) {
-    throw new Error(`Invalid Edge Config payload for "${fieldName}": expected an array.`)
+    throw new Error(`Invalid Global Config payload for "${fieldName}": expected an array.`)
   }
 
   return value.map((entry, categoryIndex) => {
     if (!isRecord(entry)) {
       throw new Error(
-        `Invalid Edge Config payload for "${fieldName}[${categoryIndex}]": expected an object.`,
+        `Invalid Global Config payload for "${fieldName}[${categoryIndex}]": expected an object.`,
       )
     }
 
@@ -75,19 +77,19 @@ function parseCategories<T>(
 
     if (typeof id !== 'string' || id.length === 0) {
       throw new Error(
-        `Invalid Edge Config payload for "${fieldName}[${categoryIndex}].id": expected a non-empty string.`,
+        `Invalid Global Config payload for "${fieldName}[${categoryIndex}].id": expected a non-empty string.`,
       )
     }
 
     if (typeof title !== 'string' || title.length === 0) {
       throw new Error(
-        `Invalid Edge Config payload for "${fieldName}[${categoryIndex}].title": expected a non-empty string.`,
+        `Invalid Global Config payload for "${fieldName}[${categoryIndex}].title": expected a non-empty string.`,
       )
     }
 
     if (!Array.isArray(items)) {
       throw new Error(
-        `Invalid Edge Config payload for "${fieldName}[${categoryIndex}].items": expected an array.`,
+        `Invalid Global Config payload for "${fieldName}[${categoryIndex}].items": expected an array.`,
       )
     }
 
@@ -102,7 +104,7 @@ function parseCategories<T>(
 function parseBookItem(value: unknown, fieldName: string, index: number): BookItem {
   if (!isRecord(value)) {
     throw new Error(
-      `Invalid Edge Config payload for "${fieldName}" item at index ${index}: expected an object.`,
+      `Invalid Global Config payload for "${fieldName}" item at index ${index}: expected an object.`,
     )
   }
 
@@ -111,13 +113,13 @@ function parseBookItem(value: unknown, fieldName: string, index: number): BookIt
 
   if (typeof title !== 'string' || title.length === 0) {
     throw new Error(
-      `Invalid Edge Config payload for "${fieldName}" item at index ${index}: expected title to be a non-empty string.`,
+      `Invalid Global Config payload for "${fieldName}" item at index ${index}: expected title to be a non-empty string.`,
     )
   }
 
   if (typeof author !== 'string' || author.length === 0) {
     throw new Error(
-      `Invalid Edge Config payload for "${fieldName}" item at index ${index}: expected author to be a non-empty string.`,
+      `Invalid Global Config payload for "${fieldName}" item at index ${index}: expected author to be a non-empty string.`,
     )
   }
 
@@ -127,7 +129,7 @@ function parseBookItem(value: unknown, fieldName: string, index: number): BookIt
 function parseFilmItem(value: unknown, fieldName: string, index: number) {
   if (typeof value !== 'string' || value.length === 0) {
     throw new Error(
-      `Invalid Edge Config payload for "${fieldName}" item at index ${index}: expected a non-empty string.`,
+      `Invalid Global Config payload for "${fieldName}" item at index ${index}: expected a non-empty string.`,
     )
   }
 
