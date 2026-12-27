@@ -63,7 +63,7 @@ export function SpotifyNowPlaying({ hasPlaceholder = false }: SpotifyNowPlayingP
       target="_blank"
       rel="noopener noreferrer"
       style={{ opacity }}
-      className="flex items-center gap-3 bg-card/50 backdrop-blur-sm transition-opacity duration-900 ease-out hover:bg-card/70 light:hover:shadow-md"
+      className="bg-card/50 hover:bg-card/70 light:hover:shadow-md flex items-center gap-3 backdrop-blur-sm transition-opacity duration-900 ease-out"
     >
       {nowPlaying.albumImageUrl && (
         // biome-ignore lint/performance/noImgElement: spotify album art
@@ -74,8 +74,8 @@ export function SpotifyNowPlaying({ hasPlaceholder = false }: SpotifyNowPlayingP
         />
       )}
       <div className="flex min-w-0 flex-1 flex-col gap-0.5">
-        <p className="truncate font-light text-foreground text-sm">{nowPlaying.title}</p>
-        <p className="truncate font-light text-muted-foreground text-xs">{nowPlaying.artist}</p>
+        <p className="text-foreground truncate text-sm font-light">{nowPlaying.title}</p>
+        <p className="text-muted-foreground truncate text-xs font-light">{nowPlaying.artist}</p>
       </div>
     </a>
   )
@@ -83,11 +83,11 @@ export function SpotifyNowPlaying({ hasPlaceholder = false }: SpotifyNowPlayingP
 
 function Skeleton() {
   return (
-    <div className="flex items-center gap-3 bg-card/50 backdrop-blur-sm">
-      <div className="size-12 animate-pulse rounded-xs bg-muted" />
+    <div className="bg-card/50 flex items-center gap-3 backdrop-blur-sm">
+      <div className="bg-muted size-12 animate-pulse rounded-xs" />
       <div className="flex-1 space-y-2">
-        <div className="h-4 w-32 animate-pulse rounded bg-muted" />
-        <div className="h-3 w-24 animate-pulse rounded bg-muted" />
+        <div className="bg-muted h-4 w-32 animate-pulse rounded" />
+        <div className="bg-muted h-3 w-24 animate-pulse rounded" />
       </div>
     </div>
   )
@@ -97,12 +97,12 @@ function NotPlaying({ opacity }: { opacity: number }) {
   return (
     <div
       style={{ opacity }}
-      className="flex items-center gap-3 bg-card/50 backdrop-blur-sm transition-opacity duration-900 ease-out"
+      className="bg-card/50 flex items-center gap-3 backdrop-blur-sm transition-opacity duration-900 ease-out"
     >
-      <div className="flex size-12 items-center justify-center rounded-xs bg-muted">
+      <div className="bg-muted flex size-12 items-center justify-center rounded-xs">
         <SpotifyIcon className="size-8" />
       </div>
-      <div className="flex-1 text-muted-foreground text-sm">
+      <div className="text-muted-foreground flex-1 text-sm">
         <p>Not playing</p>
         <p>:(</p>
       </div>

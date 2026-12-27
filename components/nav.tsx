@@ -17,7 +17,7 @@ export function Nav() {
           <Link
             href={page === 'home' ? '/' : `/${page}`}
             className={clsx(
-              'flex cursor-default justify-center py-3 font-light capitalize tracking-wide underline-offset-4 hover:underline sm:hover:no-underline',
+              'flex cursor-default justify-center py-3 font-light tracking-wide capitalize underline-offset-4 hover:underline sm:hover:no-underline',
               { 'text-yellow-500 dark:text-yellow-400': page === currentPage },
             )}
           >

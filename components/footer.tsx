@@ -2,7 +2,7 @@ import { ExternalLink } from './links'
 
 export function Footer() {
   return (
-    <footer className="flex justify-center gap-6 pb-3.5 text-center font-extralight text-xs underline-offset-2 sm:text-sm md:pb-6">
+    <footer className="flex justify-center gap-6 pb-3.5 text-center text-xs font-extralight underline-offset-2 sm:text-sm md:pb-6">
       <ExternalLink
         className="text-muted-foreground hover:text-secondary-foreground"
         href="https://github.com/carlos-garciamoran"

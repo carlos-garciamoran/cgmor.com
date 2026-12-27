@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 export default function About() {
   return (
     <div className="mx-auto flex w-full max-w-[575px] cursor-default px-6 py-4 font-light transition-all duration-500 sm:pt-6 md:items-center md:py-0">
-      <div className="flex flex-col gap-4 hyphens-auto text-justify text-sm transition-[padding] duration-500 sm:text-[0.95rem]/[1.45rem]">
+      <div className="flex flex-col gap-4 text-justify text-sm hyphens-auto transition-[padding] duration-500 sm:text-[0.95rem]/[1.45rem]">
         <article className="flex gap-4">
           <Image
             alt="Me"
@@ -22,7 +22,7 @@ export default function About() {
             height={200}
           />
           <div className="flex flex-col gap-2">
-            <p className="font-extralight text-sm italic sm:leading-snug">
+            <p className="text-sm font-extralight italic sm:leading-snug">
               TL;DR —obsessed over building things 0-1
             </p>
             <p>

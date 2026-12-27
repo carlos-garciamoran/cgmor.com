@@ -31,7 +31,7 @@ export function SpotifyTopRankings() {
 
   if (hasError) {
     return (
-      <section className="col-span-full py-8 text-muted-foreground text-sm">
+      <section className="text-muted-foreground col-span-full py-8 text-sm">
         Spotify rankings are temporarily unavailable.
       </section>
     )
@@ -57,14 +57,14 @@ interface TopItemsTableProps {
 function TopItemsTable({ title, items, isArtist = false }: TopItemsTableProps) {
   return (
     <div className="min-w-0">
-      <h2 className="mb-3 font-light text-lg">{title}</h2>
+      <h2 className="mb-3 text-lg font-light">{title}</h2>
       <table className="w-full table-fixed border-collapse">
         <thead className="sr-only">
           <tr>
             <th scope="col">{isArtist ? 'Artist' : 'Track'}</th>
           </tr>
         </thead>
-        <tbody className="divide-y divide-border/30">
+        <tbody className="divide-border/30 divide-y">
           {items
             ? items.map((item) => <TopItemRow key={item.id} item={item} isArtist={isArtist} />)
             : SKELETON_ROW_KEYS.map((key) => <TopItemRowSkeleton key={key} />)}
@@ -94,10 +94,10 @@ function TopItemRow({ item, isArtist }: { item: SpotifyTopItem; isArtist: boolea
           ) : (
             <span
               aria-hidden="true"
-              className={`size-10 shrink-0 bg-muted ${isArtist ? 'rounded-full' : 'rounded-xs'}`}
+              className={`bg-muted size-10 shrink-0 ${isArtist ? 'rounded-full' : 'rounded-xs'}`}
             />
           )}
-          <span className="truncate font-light text-sm">{item.name}</span>
+          <span className="truncate text-sm font-light">{item.name}</span>
         </a>
       </td>
     </tr>
@@ -109,8 +109,8 @@ function TopItemRowSkeleton() {
     <tr>
       <td className="py-2.5">
         <div className="flex items-center gap-3">
-          <div className="size-10 shrink-0 animate-pulse rounded-xs bg-muted" />
-          <div className="h-4 w-32 animate-pulse rounded bg-muted" />
+          <div className="bg-muted size-10 shrink-0 animate-pulse rounded-xs" />
+          <div className="bg-muted h-4 w-32 animate-pulse rounded" />
         </div>
       </td>
     </tr>

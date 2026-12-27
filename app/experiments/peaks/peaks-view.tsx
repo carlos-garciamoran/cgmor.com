@@ -362,7 +362,7 @@ export function PeaksView({ peaks, fallback }: { peaks: Peak[]; fallback: Observ
             Safari or Chrome rather than an in-app browser.
           </p>
         </div>
-        {error && <p className="max-w-xs text-red-400 text-sm">{error}</p>}
+        {error && <p className="max-w-xs text-sm text-red-400">{error}</p>}
         <button
           type="button"
           onClick={start}
@@ -371,7 +371,7 @@ export function PeaksView({ peaks, fallback }: { peaks: Peak[]; fallback: Observ
         >
           {phase === 'starting' ? 'Starting…' : error ? 'Try again' : 'Start'}
         </button>
-        <p className="max-w-xs text-white/40 text-xs">
+        <p className="max-w-xs text-xs text-white/40">
           Needs camera, location and motion access. Nothing leaves your phone.
         </p>
       </div>
@@ -381,7 +381,7 @@ export function PeaksView({ peaks, fallback }: { peaks: Peak[]; fallback: Observ
   return (
     <div
       ref={stageRef}
-      className="fixed inset-0 z-50 touch-none select-none overflow-hidden bg-black"
+      className="fixed inset-0 z-50 touch-none overflow-hidden bg-black select-none"
       onPointerDown={onPointerDown}
       onPointerMove={onPointerMove}
       onPointerUp={endDrag}
@@ -413,7 +413,7 @@ export function PeaksView({ peaks, fallback }: { peaks: Peak[]; fallback: Observ
               cardinalRefs.current[i] = el
             }}
             style={{ visibility: 'hidden' }}
-            className="absolute top-0 left-0 font-gm text-[10px] text-white/50 will-change-transform"
+            className="font-gm absolute top-0 left-0 text-[10px] text-white/50 will-change-transform"
           >
             {c}
           </div>
@@ -430,12 +430,12 @@ export function PeaksView({ peaks, fallback }: { peaks: Peak[]; fallback: Observ
           >
             <span
               className={`whitespace-nowrap text-shadow-sm ${
-                t.peak.featured ? 'text-amber-300 text-base' : 'text-sm text-white'
+                t.peak.featured ? 'text-base text-amber-300' : 'text-sm text-white'
               }`}
             >
               {t.peak.name}
             </span>
-            <span className="whitespace-nowrap font-gm text-[10px] text-white/65">
+            <span className="font-gm text-[10px] whitespace-nowrap text-white/65">
               {t.peak.ele.toLocaleString()} m · {formatDistance(t.distance)}
             </span>
             <span
@@ -448,7 +448,7 @@ export function PeaksView({ peaks, fallback }: { peaks: Peak[]; fallback: Observ
       </div>
 
       <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent pt-10 pb-[max(1rem,env(safe-area-inset-bottom))] text-white">
-        <div className="flex items-end justify-between px-4 font-gm text-[11px]">
+        <div className="font-gm flex items-end justify-between px-4 text-[11px]">
           <div className="space-y-0.5 text-white/70">
             <div className="text-sm text-white">
               <span ref={readoutRef}>—</span>
@@ -473,13 +473,13 @@ export function PeaksView({ peaks, fallback }: { peaks: Peak[]; fallback: Observ
           </button>
         </div>
 
-        {notice && <p className="px-4 pt-2 font-gm text-[11px] text-amber-300/80">{notice}</p>}
+        {notice && <p className="font-gm px-4 pt-2 text-[11px] text-amber-300/80">{notice}</p>}
 
         {showPanel && (
           <div
             onPointerDown={(e) => e.stopPropagation()}
             onPointerMove={(e) => e.stopPropagation()}
-            className="mt-3 space-y-3 border-white/15 border-t px-4 pt-3 font-gm text-[11px]"
+            className="font-gm mt-3 space-y-3 border-t border-white/15 px-4 pt-3 text-[11px]"
           >
             <p className="text-white/50">
               Drag the screen to slide the labels onto the real skyline. Sideways fixes the compass,

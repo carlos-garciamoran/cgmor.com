@@ -28,7 +28,7 @@ export default function PrivacyPolicyPage() {
             <div className="mt-3">
               <p className="leading-7 font-medium">We do not collect any data.</p>
               <p className="mt-3 leading-7">teacup time:</p>
-              <ul className="mt-3 list-disc pl-5 leading-7 space-y-1">
+              <ul className="mt-3 list-disc space-y-1 pl-5 leading-7">
                 <li>Does not collect personal information</li>
                 <li>Does not require an account</li>
                 <li>Does not track your usage</li>

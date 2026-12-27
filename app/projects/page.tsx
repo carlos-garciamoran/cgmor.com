@@ -31,7 +31,7 @@ function ProjectCard({ project }: { project: (typeof projects)[number] }) {
   const isExternal = url !== '#'
 
   return (
-    <section className="border-[.5px] border-border p-4 hover:bg-secondary">
+    <section className="border-border hover:bg-secondary border-[.5px] p-4">
       <div className="flex items-start gap-2">
         <Link
           href={url}
@@ -39,7 +39,7 @@ function ProjectCard({ project }: { project: (typeof projects)[number] }) {
           target={isExternal ? '_blank' : undefined}
           rel={isExternal ? 'noopener noreferrer' : undefined}
         >
-          <h2 className="font-normal text-lg">{name}</h2>
+          <h2 className="text-lg font-normal">{name}</h2>
           {isExternal && <ExternalLinkIcon className="mt-px size-3.5 stroke-[1.5]" />}
         </Link>
       </div>
@@ -47,13 +47,13 @@ function ProjectCard({ project }: { project: (typeof projects)[number] }) {
         {tags.map((tag) => (
           <div
             key={tag}
-            className="flex items-center justify-center rounded-sm border border-border px-1.5 py-px"
+            className="border-border flex items-center justify-center rounded-sm border px-1.5 py-px"
           >
             <span className="font-mono text-[10px]">{tag}</span>
           </div>
         ))}
       </div>
-      <p className="mt-3 font-light text-sm">{description}</p>
+      <p className="mt-3 text-sm font-light">{description}</p>
     </section>
   )
 }
