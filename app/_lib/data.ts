@@ -8,7 +8,7 @@ export const projects: Project[] = [
   {
     name: 'SignalFrame',
     description: 'Know when to train',
-    url: '#',
+    url: 'https://signalframe.app',
     year: 2026,
   },
   {
