@@ -1,7 +1,7 @@
 'use client'
 
+import { usePathname, useRouter } from 'next/navigation'
 import { useEffect } from 'react'
-import { useRouter, usePathname } from 'next/navigation'
 
 const routes = ['/', '/about', '/projects', '/muses']
 
@@ -25,7 +25,7 @@ export function KeyboardShortcuts() {
       }
 
       const currentIndex = routes.indexOf(pathname)
-      
+
       // If current path is not in our routes array, don't do anything
       if (currentIndex === -1) return
 
@@ -50,4 +50,4 @@ export function KeyboardShortcuts() {
 
   // This component doesn't render anything
   return null
-} 
+}

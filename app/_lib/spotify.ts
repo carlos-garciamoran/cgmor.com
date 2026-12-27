@@ -4,10 +4,7 @@ const TOKEN_ENDPOINT = 'https://accounts.spotify.com/api/token'
 const RETRYABLE_SPOTIFY_STATUSES = new Set([429, 500, 502, 503, 504])
 
 type SpotifyErrorCode =
-  | 'credentials_missing'
-  | 'reauthorization_required'
-  | 'token_request_failed'
-  | 'api_request_failed'
+  'credentials_missing' | 'reauthorization_required' | 'token_request_failed' | 'api_request_failed'
 
 export class SpotifyApiError extends Error {
   constructor(
